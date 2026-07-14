@@ -1,0 +1,797 @@
+<!DOCTYPE html><html class="dark" lang="en" data-stitch-anim-opacity="true"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ARIENO | EVERY SECOND HAS A JOB</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#ff5543",
+                    "on-primary-fixed": "#410000",
+                    "inverse-on-surface": "#31302f",
+                    "on-error-container": "#ffdad6",
+                    "border-dark": "rgba(232, 232, 227, 0.18)",
+                    "surface-container-high": "#2a2a28",
+                    "inverse-surface": "#e5e2df",
+                    "surface-variant": "#353533",
+                    "on-surface": "#e5e2df",
+                    "tertiary-container": "#139fb6",
+                    "on-secondary-container": "#b8b9b4",
+                    "primary-fixed-dim": "#ffb4a9",
+                    "on-primary-container": "#5c0001",
+                    "on-primary": "#690001",
+                    "background": "#141312",
+                    "on-tertiary-fixed": "#001f25",
+                    "inverse-primary": "#bc140f",
+                    "primary-fixed": "#ffdad5",
+                    "on-secondary": "#2f312e",
+                    "primary": "#ffb4a9",
+                    "on-tertiary-fixed-variant": "#004e5b",
+                    "surface-container-low": "#1c1c1a",
+                    "on-tertiary": "#00363f",
+                    "warm-chalk": "#E8E8E3",
+                    "surface": "#141312",
+                    "tertiary-fixed": "#a7eeff",
+                    "outline-variant": "#5c403c",
+                    "obsidian": "#080807",
+                    "surface-container": "#20201e",
+                    "surface-bright": "#3a3937",
+                    "outline": "#ac8883",
+                    "tertiary": "#64d5ee",
+                    "on-primary-fixed-variant": "#930002",
+                    "secondary-fixed": "#e3e3de",
+                    "timeline-red": "#FF4938",
+                    "secondary": "#c6c7c2",
+                    "tertiary-fixed-dim": "#64d5ee",
+                    "on-secondary-fixed": "#1a1c19",
+                    "surface-dim": "#141312",
+                    "on-surface-variant": "#e5bdb7",
+                    "secondary-container": "#484a46",
+                    "on-error": "#690005",
+                    "secondary-fixed-dim": "#c6c7c2",
+                    "surface-tint": "#ffb4a9",
+                    "surface-container-highest": "#353533",
+                    "on-secondary-fixed-variant": "#464744",
+                    "on-background": "#e5e2df",
+                    "error": "#ffb4ab",
+                    "on-tertiary-container": "#002f37",
+                    "muted-stone": "#92928B",
+                    "border-light": "rgba(8, 8, 7, 0.16)",
+                    "error-container": "#93000a",
+                    "surface-container-lowest": "#0e0e0d",
+                    "graphite": "#181715"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "margin-safe": "4vw",
+                    "section-gap": "160px"
+            },
+            "fontFamily": {
+                    "display-hero": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "display-hero-mobile": ["Hanken Grotesk"],
+                    "section-heading-mobile": ["Hanken Grotesk"],
+                    "metadata-mono": ["JetBrains Mono"],
+                    "section-heading": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display-hero": ["150px", {"lineHeight": "0.9em", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "label-caps": ["14px", {"lineHeight": "1.2em", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "display-hero-mobile": ["72px", {"lineHeight": "1.0em", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                    "section-heading-mobile": ["48px", {"lineHeight": "1.1em", "fontWeight": "700"}],
+                    "metadata-mono": ["12px", {"lineHeight": "1.5em", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "section-heading": ["80px", {"lineHeight": "1.1em", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["20px", {"lineHeight": "1.6em", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #080807; color: #E8E8E3; cursor: none; overflow-x: hidden; }
+        .film-grain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999; opacity: 0.05;
+            background-image: url("images/carbon-fibre.png");
+        }
+        .custom-cursor {
+            position: fixed; width: 12px; height: 12px; background: #FF4938;
+            border-radius: 50%; pointer-events: none; z-index: 10000;
+            transition: transform 0.1s ease; mix-blend-mode: difference;
+        }
+        .custom-cursor-label {
+            position: fixed; padding: 4px 8px; background: #FF4938; color: #080807;
+            font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+            pointer-events: none; z-index: 10000; display: none; transform: translate(15px, 15px);
+        }
+        .text-reveal { clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%); transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1); }
+        .horizontal-ticker { animation: ticker 20s linear infinite; }
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .sticky-statement-mask { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s ease-in-out; }
+        .sticky-statement-visible { clip-path: inset(0 0 0% 0); }
+        .loader-bar { transition: width 1s linear; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+        .accordion-active .accordion-content { max-height: 200px; }
+        .accordion-active .accordion-icon { transform: rotate(45deg); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        /* Custom UI Enhancements */
+        .playhead-marker {
+            width: 12px;
+            height: 12px;
+            background-color: #FF4938;
+            border-radius: 50%;
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 12px;
+            box-shadow: 0 0 15px rgba(255, 73, 56, 0.4);
+        }
+    </style>
+</head>
+<body class="font-body-lg" data-mode="connect">
+<div class="film-grain"></div>
+<div class="custom-cursor" id="cursor" style="left: 97px; top: 32051px; background-color: rgb(255, 73, 56); transform: scale(1); opacity: 1;"></div>
+<div class="custom-cursor-label" id="cursor-label" style="left: 97px; top: 32051px; display: none;">EXPLORE</div>
+<!-- Loading Screen -->
+<div class="fixed inset-0 z-[100] bg-obsidian flex flex-col items-center justify-center transition-opacity duration-700" id="loader">
+<div class="flex flex-col items-center gap-unit">
+<h1 class="font-display-hero text-warm-chalk text-[64px] tracking-tighter">ARIENO</h1>
+<div class="w-64 h-[2px] bg-border-dark relative overflow-hidden">
+<div class="absolute left-0 top-0 h-full bg-timeline-red w-0" id="loader-progress" style="width: 0%;"></div>
+</div>
+<div class="flex justify-between w-64 mt-2">
+<span class="font-metadata-mono text-timeline-red">FRAME <span id="frame-counter" class="">001</span></span>
+<span class="font-metadata-mono text-muted-stone">LOADING THE CUT</span>
+</div>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="fixed top-0 w-full flex justify-between items-center px-margin-safe py-gutter z-50 bg-transparent mix-blend-difference">
+<a class="font-display-hero text-[32px] tracking-tighter text-warm-chalk" href="#">ARIENO</a>
+<div class="hidden md:flex items-center gap-12">
+<a class="font-label-caps text-[13px] font-normal tracking-widest text-warm-chalk/80 hover:text-timeline-red transition-colors" href="#work">Work</a>
+<a class="font-label-caps text-[13px] font-normal tracking-widest text-warm-chalk/80 hover:text-timeline-red transition-colors" href="#services">Services</a>
+<a class="font-label-caps text-[13px] font-normal tracking-widest text-warm-chalk/80 hover:text-timeline-red transition-colors" href="#process">Process</a>
+<a class="font-label-caps text-[13px] font-normal tracking-widest text-warm-chalk/80 hover:text-timeline-red transition-colors" href="#about">About</a>
+</div>
+<div class="flex items-center gap-8">
+<button class="w-8 h-8 flex items-center justify-center border border-border-dark bg-obsidian/40 backdrop-blur-md rounded-sm group hover:border-timeline-red transition-colors">
+<span class="material-symbols-outlined text-muted-stone text-base group-hover:text-timeline-red">volume_off</span>
+</button>
+<button class="bg-warm-chalk text-obsidian px-6 py-3 rounded-[3px] font-label-caps text-[12px] flex items-center gap-2 hover:bg-timeline-red hover:text-warm-chalk transition-all active:scale-95" onclick="toggleEnquiryForm()">
+            Start a Project <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen w-full bg-obsidian flex flex-col justify-end items-start px-margin-safe pb-32 overflow-hidden">
+<!-- STITCH_SHADER_START:ANIMATION_28 class="absolute inset-0 w-full h-full z-0" -->
+<div class="absolute inset-0 w-full h-full z-0" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_28" style="display:block;width:100%;height:100%" width="1280" height="81904" class=""></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_28');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+float noise(vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 p = (uv * 2.0 - 1.0);
+    p.x *= u_resolution.x / u_resolution.y;
+
+    // Base color: Obsidian #080807
+    vec3 baseColor = vec3(0.031, 0.031, 0.027);
+    
+    // Large, soft charcoal form occupying the lower-left and center
+    float charcoalForm = 1.0 - smoothstep(0.0, 1.5, length(p - vec2(-0.8, -0.6)));
+    charcoalForm += 1.0 - smoothstep(0.0, 1.2, length(p - vec2(0.2, -0.2)));
+    vec3 charcoalColor = vec3(0.094, 0.09, 0.082) * clamp(charcoalForm, 0.0, 1.0);
+    
+    // Diffused warm-grey light source entering from the upper center
+    float warmLight = 1.0 - smoothstep(0.0, 1.8, length(p - vec2(0.0, 0.8)));
+    vec3 lightColor = vec3(0.91, 0.91, 0.89) * warmLight * 0.15;
+    
+    // Faint horizontal glow resembling light passing across a screen (near lower third)
+    float glowY = -0.4 + sin(u_time * 0.2) * 0.02;
+    float horizontalGlow = smoothstep(0.01, 0.0, abs(p.y - glowY));
+    horizontalGlow *= smoothstep(1.5, 0.0, abs(p.x)); // Fade edges
+    vec3 glowColor = vec3(0.91, 0.91, 0.89) * horizontalGlow * 0.08;
+    
+    // Restrained Timeline Red #FF4938 accents (very subtle drift)
+    float redAccent = smoothstep(0.002, 0.0, length(p - vec2(0.6, -0.3 + sin(u_time * 0.5) * 0.01)));
+    vec3 accentColor = vec3(1.0, 0.286, 0.22) * redAccent * 0.5;
+
+    // Combine layers
+    vec3 finalColor = baseColor + charcoalColor + lightColor + glowColor + accentColor;
+    
+    // Vignette
+    float vignette = smoothstep(1.5, 0.5, length(p));
+    finalColor *= vignette;
+    
+    // Extremely restrained film grain
+    float grain = (noise(uv + u_time * 0.01) - 0.5) * 0.03;
+    finalColor += grain;
+
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_28 -->
+<!-- Supporting Statement -->
+<div class="absolute top-1/2 right-margin-safe -translate-y-1/2 max-w-[320px] text-right z-10 hidden md:block">
+<p class="font-body-lg text-[22px] leading-tight text-warm-chalk/90 font-light tracking-tight">
+            VIRAL LONG-FORM AND SHORT-FORM EDITING FOR CREATORS AND BRANDS THAT REFUSE TO BE SKIPPED.
+        </p>
+</div>
+<!-- Abstract Scene Object -->
+<!-- STITCH_THREEJS_START:ANIMATION_29 class="absolute right-0 top-1/4 w-1/3 h-1/2 bg-transparent z-0 pointer-events-none" -->
+<div class="absolute right-0 top-1/4 w-1/3 h-1/2 bg-transparent z-0 pointer-events-none" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_29" style="width:100%;height:100%"><canvas width="260" height="884" style="display: block; width: 130px; height: 442px;"></canvas><canvas width="854" height="884" style="display: block; width: 427px; height: 442px;"></canvas><canvas width="854" height="1024" style="display: block; width: 427px; height: 512px;"></canvas><canvas width="854" height="1024" style="display: block; width: 427px; height: 512px;"></canvas></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_29');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+renderer.setPixelRatio(window.devicePixelRatio);
+container.appendChild(renderer.domElement);
+
+// Create a circular timeline diagram (abstract thin-line wireframe)
+const innerRadius = 0.8;
+const outerRadius = 1.0;
+const segments = 64;
+
+const geometry = new THREE.RingGeometry(innerRadius, outerRadius, segments, 1, 0, Math.PI * 1.5);
+const material = new THREE.MeshBasicMaterial({ 
+    color: 0xE8E8E3, 
+    side: THREE.DoubleSide, 
+    transparent: true, 
+    opacity: 0.3,
+    wireframe: true 
+});
+const ring = new THREE.Mesh(geometry, material);
+scene.add(ring);
+
+// Add some smaller frame-like rectangles rotating
+const rectGroup = new THREE.Group();
+const rectCount = 4;
+for (let i = 0; i < rectCount; i++) {
+    const rectGeo = new THREE.PlaneGeometry(0.2, 0.15);
+    const rectMat = new THREE.MeshBasicMaterial({ 
+        color: 0xFF4938, 
+        transparent: true, 
+        opacity: 0.4, 
+        wireframe: true 
+    });
+    const rect = new THREE.Mesh(rectGeo, rectMat);
+    const angle = (i / rectCount) * Math.PI * 2;
+    rect.position.set(Math.cos(angle) * 1.1, Math.sin(angle) * 1.1, 0);
+    rect.rotation.z = angle;
+    rectGroup.add(rect);
+}
+scene.add(rectGroup);
+
+camera.position.z = 3;
+
+function animate() {
+    requestAnimationFrame(animate);
+    ring.rotation.z += 0.002;
+    rectGroup.rotation.z -= 0.003;
+    renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+});
+
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_29 -->
+<div class="z-10 max-w-5xl relative">
+<span class="font-metadata-mono text-timeline-red mb-4 block tracking-[0.2em]">00:00:01 — MASTER CUT</span>
+<h2 class="font-display-hero text-[110px] md:text-[150px] text-warm-chalk leading-[0.9] font-extrabold uppercase -ml-1">
+            WE EDIT FOR <br> ATTEnTION<span class="playhead-marker"></span>.
+        </h2>
+<div class="flex flex-wrap gap-6 mt-12">
+<button class="bg-timeline-red text-warm-chalk px-10 py-5 rounded-[4px] font-label-caps text-[14px] flex items-center gap-2 hover:scale-[1.02] transition-transform active:scale-95" onclick="toggleEnquiryForm()">
+                START A PROJECT <span class="material-symbols-outlined text-base">north_east</span>
+</button>
+<a class="border border-warm-chalk/20 text-warm-chalk px-10 py-5 rounded-[4px] font-label-caps text-[14px] hover:bg-warm-chalk hover:text-obsidian transition-all" href="#work">
+                WATCH OUR WORK
+            </a>
+</div>
+</div>
+</section>
+<!-- Problem & Stats -->
+<section class="py-section-gap px-margin-safe bg-obsidian grid grid-cols-12 gap-gutter relative mt-section-gap">
+<div class="col-span-12 md:col-span-6">
+<h3 class="font-section-heading text-section-heading text-warm-chalk mb-gutter uppercase">GOOD FOOTAGE <br> ISN'T ENOUGH.</h3>
+<p class="font-body-lg text-muted-stone max-w-md">In a world of infinite scroll, you have 0.4 seconds to win. Most creators die in the first frame. We engineer the retention that builds empires.</p>
+</div>
+<div class="col-span-12 md:col-span-5 md:col-start-8 flex flex-col gap-12">
+<div class="border-b border-border-dark pb-6">
+<span class="font-metadata-mono text-timeline-red">CUMULATIVE REACH</span>
+<div class="font-display-hero text-6xl text-warm-chalk">12M+ VIEWS</div>
+</div>
+<div class="border-b border-border-dark pb-6">
+<span class="font-metadata-mono text-timeline-red">AVG. RETENTION</span>
+<div class="font-display-hero text-6xl text-warm-chalk">68% RATE</div>
+</div>
+</div>
+<!-- Ticker -->
+<div class="col-span-12 mt-section-gap overflow-hidden border-y border-border-dark py-8 flex">
+<div class="flex horizontal-ticker whitespace-nowrap">
+<span class="font-label-caps text-4xl mx-12 text-warm-chalk opacity-20">PSYCHOLOGICAL HOOKS</span>
+<span class="font-label-caps text-4xl mx-12 text-timeline-red">NARRATIVE PACING</span>
+<span class="font-label-caps text-4xl mx-12 text-warm-chalk opacity-20">AGGRESSIVE RETENTION</span>
+<span class="font-label-caps text-4xl mx-12 text-warm-chalk opacity-20">PSYCHOLOGICAL HOOKS</span>
+<span class="font-label-caps text-4xl mx-12 text-timeline-red">NARRATIVE PACING</span>
+<span class="font-label-caps text-4xl mx-12 text-warm-chalk opacity-20">AGGRESSIVE RETENTION</span>
+</div>
+</div>
+</section>
+<!-- Sticky Statement -->
+<section class="h-screen bg-obsidian flex items-center justify-center px-margin-safe">
+<div class="text-center">
+<span class="font-metadata-mono text-muted-stone mb-6 block">CORE PHILOSOPHY</span>
+<div class="relative overflow-hidden">
+<h2 class="font-display-hero text-display-hero text-warm-chalk leading-none sticky-statement-mask uppercase sticky-statement-visible" id="sticky-trigger">THE EDIT <br> CHANGES <br> EVERYTHING.</h2>
+</div>
+</div>
+</section>
+<!-- Portfolio (Selected Cuts) -->
+<section class="py-section-gap px-margin-safe bg-obsidian mt-section-gap" id="work">
+<div class="flex justify-between items-end mb-section-gap">
+<h3 class="font-section-heading text-section-heading text-warm-chalk uppercase">SELECTED <br> CUTS</h3>
+<span class="font-metadata-mono text-muted-stone pb-4">01 — 05 / PROJECTS</span>
+</div>
+<div class="grid grid-cols-12 gap-gutter gap-y-section-gap">
+<!-- Project 1 -->
+<div class="col-span-12 md:col-span-8 group">
+<div class="relative overflow-hidden aspect-[16/9] border border-border-dark rounded-none">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="images/image1.jpg">
+<div class="absolute inset-0 bg-obsidian/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="font-label-caps text-warm-chalk px-8 py-3 border border-warm-chalk">WATCH CUT</span>
+</div>
+<div class="absolute bottom-0 left-0 h-1 bg-timeline-red w-0 group-hover:w-full transition-all duration-700"></div>
+</div>
+<div class="mt-8 flex justify-between">
+<div>
+<span class="font-metadata-mono text-timeline-red">PRJ_001</span>
+<h4 class="font-section-heading text-3xl text-warm-chalk mt-2 uppercase">VELOCITY OVERLOAD</h4>
+</div>
+<span class="font-metadata-mono text-muted-stone">16:9 / 4K / 02:45</span>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="col-span-12 md:col-span-4 md:mt-32 group">
+<div class="relative overflow-hidden aspect-[9/16] border border-border-dark rounded-none">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="images/image2.jpg">
+<div class="absolute inset-0 bg-obsidian/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="font-label-caps text-warm-chalk px-8 py-3 border border-warm-chalk">WATCH CUT</span>
+</div>
+<div class="absolute bottom-0 left-0 h-1 bg-timeline-red w-0 group-hover:w-full transition-all duration-700"></div>
+</div>
+<div class="mt-8">
+<span class="font-metadata-mono text-timeline-red">PRJ_002</span>
+<h4 class="font-section-heading text-3xl text-warm-chalk mt-2 uppercase">PULSE REELS</h4>
+<span class="font-metadata-mono text-muted-stone">9:16 / VERTICAL</span>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="col-span-12 md:col-span-5 group">
+<div class="relative overflow-hidden aspect-square border border-border-dark rounded-none">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="images/image3.jpg">
+<div class="absolute inset-0 bg-obsidian/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="font-label-caps text-warm-chalk px-8 py-3 border border-warm-chalk">WATCH CUT</span>
+</div>
+<div class="absolute bottom-0 left-0 h-1 bg-timeline-red w-0 group-hover:w-full transition-all duration-700"></div>
+</div>
+<div class="mt-8">
+<span class="font-metadata-mono text-timeline-red">PRJ_003</span>
+<h4 class="font-section-heading text-3xl text-warm-chalk mt-2 uppercase">MONO ARCHIVE</h4>
+<span class="font-metadata-mono text-muted-stone">1:1 / CREATIVE</span>
+</div>
+</div>
+<!-- Project 4 -->
+<div class="col-span-12 md:col-span-7 md:mt-[-80px] group">
+<div class="relative overflow-hidden aspect-[21/9] border border-border-dark rounded-none">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="images/image4.jpg">
+<div class="absolute inset-0 bg-obsidian/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="font-label-caps text-warm-chalk px-8 py-3 border border-warm-chalk">WATCH CUT</span>
+</div>
+<div class="absolute bottom-0 left-0 h-1 bg-timeline-red w-0 group-hover:w-full transition-all duration-700"></div>
+</div>
+<div class="mt-8">
+<span class="font-metadata-mono text-timeline-red">PRJ_004</span>
+<h4 class="font-section-heading text-3xl text-warm-chalk mt-2 uppercase">THE LONG ROAD</h4>
+<span class="font-metadata-mono text-muted-stone">2.35:1 / ANAMORPHIC</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Services (What We Shape) -->
+<section class="py-section-gap px-margin-safe bg-obsidian mt-section-gap" id="services">
+<h3 class="font-metadata-mono text-timeline-red mb-12 uppercase tracking-widest">WHAT WE SHAPE</h3>
+<div class="flex flex-col border-t border-border-dark">
+<!-- Row 1 -->
+<div class="group relative py-16 border-b border-border-dark overflow-hidden transition-all duration-500 hover:bg-graphite explore-cursor-trigger">
+<div class="flex justify-between items-center z-10 relative">
+<h4 class="font-display-hero text-6xl md:text-8xl text-warm-chalk uppercase transition-transform duration-500 group-hover:translate-x-12">NARRATIVE DOCS</h4>
+<span class="font-metadata-mono text-muted-stone opacity-0 group-hover:opacity-100 transition-opacity">01</span>
+</div>
+<div class="absolute right-[15%] top-1/2 -translate-y-1/2 w-64 h-40 opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-700 pointer-events-none">
+<img class="w-full h-full object-cover grayscale" src="images/image5.jpg">
+</div>
+</div>
+<!-- Row 2 -->
+<div class="group relative py-16 border-b border-border-dark overflow-hidden transition-all duration-500 hover:bg-graphite explore-cursor-trigger">
+<div class="flex justify-between items-center z-10 relative">
+<h4 class="font-display-hero text-6xl md:text-8xl text-warm-chalk uppercase transition-transform duration-500 group-hover:translate-x-12">REELS &amp; SHORTS</h4>
+<span class="font-metadata-mono text-muted-stone opacity-0 group-hover:opacity-100 transition-opacity">02</span>
+</div>
+<div class="absolute right-[15%] top-1/2 -translate-y-1/2 w-64 h-40 opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-700 pointer-events-none">
+<img class="w-full h-full object-cover grayscale" src="images/image6.jpg">
+</div>
+</div>
+<!-- Row 3 -->
+<div class="group relative py-16 border-b border-border-dark overflow-hidden transition-all duration-500 hover:bg-graphite explore-cursor-trigger">
+<div class="flex justify-between items-center z-10 relative">
+<h4 class="font-display-hero text-6xl md:text-8xl text-warm-chalk uppercase transition-transform duration-500 group-hover:translate-x-12">AD CAMPAIGNS</h4>
+<span class="font-metadata-mono text-muted-stone opacity-0 group-hover:opacity-100 transition-opacity">03</span>
+</div>
+<div class="absolute right-[15%] top-1/2 -translate-y-1/2 w-64 h-40 opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-700 pointer-events-none">
+<img class="w-full h-full object-cover grayscale" src="images/image7.jpg">
+</div>
+</div>
+</div>
+</section>
+<!-- Process (The Arieno Cut) -->
+<section class="py-section-gap px-margin-safe bg-obsidian mt-section-gap" id="process">
+<div class="grid grid-cols-12 gap-gutter">
+<div class="col-span-12 md:col-span-4 sticky top-40 h-fit">
+<h3 class="font-section-heading text-section-heading text-warm-chalk leading-tight uppercase">THE ARIENO <br> CUT</h3>
+<p class="font-body-lg text-muted-stone mt-8">Three phases to viral longevity. We don't just put clips together; we build momentum.</p>
+</div>
+<div class="col-span-12 md:col-span-7 md:col-start-6 flex flex-col gap-32 border-l border-border-dark pl-12">
+<!-- Step 1 -->
+<div class="relative step-item">
+<div class="absolute -left-[53px] top-0 w-[10px] h-[10px] bg-timeline-red"></div>
+<span class="font-metadata-mono text-timeline-red tracking-widest uppercase">PHASE 01</span>
+<h4 class="font-section-heading text-4xl text-warm-chalk mt-4 uppercase">FIND THE STORY</h4>
+<p class="text-muted-stone mt-6 max-w-lg">We ingest your raw vision and strip away the noise. Using psychological triggers, we map out the emotional arc that guarantees viewer commitment within the first 3 seconds.</p>
+</div>
+<!-- Step 2 -->
+<div class="relative step-item">
+<div class="absolute -left-[53px] top-0 w-[10px] h-[10px] bg-border-dark transition-colors duration-500"></div>
+<span class="font-metadata-mono text-muted-stone tracking-widest uppercase">PHASE 02</span>
+<h4 class="font-section-heading text-4xl text-warm-chalk mt-4 uppercase">ENGINEER ATTENTION</h4>
+<p class="text-muted-stone mt-6 max-w-lg">The "Surgery" phase. We manipulate rhythm, sound design, and visual pacing to remove friction. Every frame is optimized for the platform's algorithm and the human brain.</p>
+</div>
+<!-- Step 3 -->
+<div class="relative step-item">
+<div class="absolute -left-[53px] top-0 w-[10px] h-[10px] bg-border-dark transition-colors duration-500"></div>
+<span class="font-metadata-mono text-muted-stone tracking-widest uppercase">PHASE 03</span>
+<h4 class="font-section-heading text-4xl text-warm-chalk mt-4 uppercase">REFINE &amp; DELIVER</h4>
+<p class="text-muted-stone mt-6 max-w-lg">Final color grading, high-frequency sound pass, and metadata optimization. We deliver a Master Cut designed to dominate the timeline.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-section-gap px-margin-safe bg-graphite border-y border-border-dark">
+<div class="max-w-4xl mx-auto text-center">
+<span class="font-metadata-mono text-timeline-red mb-12 block uppercase tracking-[0.2em]">FROM THE CREATORS</span>
+<blockquote class="font-display-hero text-4xl md:text-6xl text-warm-chalk leading-tight uppercase">
+                "ARIENO DIDN'T JUST EDIT MY VIDEOS; THEY RESTRUCTURED THE WAY I COMMUNICATE WITH MY AUDIENCE. MY RETENTION DOUBLED OVERNIGHT."
+            </blockquote>
+<div class="mt-12 flex items-center justify-center gap-8">
+<div class="text-left">
+<p class="font-label-caps text-warm-chalk tracking-widest">ALEX RIVERA</p>
+<p class="font-metadata-mono text-muted-stone">TECH CREATOR / 2M SUBS</p>
+</div>
+<div class="h-12 w-[1px] bg-border-dark"></div>
+<div class="font-metadata-mono text-timeline-red">01 / 03</div>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="py-section-gap px-margin-safe bg-obsidian">
+<div class="grid grid-cols-12 gap-gutter">
+<div class="col-span-12 md:col-span-4">
+<h3 class="font-section-heading text-5xl text-warm-chalk uppercase">FREQUENTLY <br> ANALYZED</h3>
+</div>
+<div class="col-span-12 md:col-span-8 flex flex-col gap-4">
+<div class="accordion-item bg-graphite border border-border-dark p-8 group cursor-pointer" onclick="this.classList.toggle('accordion-active')">
+<div class="flex justify-between items-center">
+<h4 class="font-label-caps text-lg text-warm-chalk uppercase tracking-wide">HOW LONG DOES A MASTER CUT TAKE?</h4>
+<span class="material-symbols-outlined accordion-icon transition-transform">add</span>
+</div>
+<div class="accordion-content">
+<p class="font-body-lg text-muted-stone pt-6">Standard turnarounds range from 3 to 7 business days depending on the project complexity and volume. High-priority "News-Cycle" edits can be handled in 24 hours.</p>
+</div>
+</div>
+<div class="accordion-item bg-graphite border border-border-dark p-8 group cursor-pointer" onclick="this.classList.toggle('accordion-active')">
+<div class="flex justify-between items-center">
+<h4 class="font-label-caps text-lg text-warm-chalk uppercase tracking-wide">DO YOU HANDLE SOUND DESIGN &amp; COLOR?</h4>
+<span class="material-symbols-outlined accordion-icon transition-transform">add</span>
+</div>
+<div class="accordion-content">
+<p class="font-body-lg text-muted-stone pt-6">Yes. Every ARIENO cut includes a professional sound pass (SFX, balancing, atmosphere) and a cinematic color grade as standard.</p>
+</div>
+</div>
+<div class="accordion-item bg-graphite border border-border-dark p-8 group cursor-pointer" onclick="this.classList.toggle('accordion-active')">
+<div class="flex justify-between items-center">
+<h4 class="font-label-caps text-lg text-warm-chalk uppercase tracking-wide">WHAT IS YOUR MINIMUM VIEW REQUIREMENT?</h4>
+<span class="material-symbols-outlined accordion-icon transition-transform">add</span>
+</div>
+<div class="accordion-content">
+<p class="font-body-lg text-muted-stone pt-6">We don't have a minimum view requirement, but we specialize in creators looking to scale from 10k views to 1M+. We value vision over existing metrics.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="h-screen bg-obsidian flex flex-col items-center justify-center px-margin-safe border-t border-border-dark relative overflow-hidden">
+<div class="z-10 text-center">
+<h2 class="font-display-hero text-display-hero text-warm-chalk mb-12 uppercase">READY FOR <br> THE CUT?</h2>
+<button class="bg-timeline-red text-warm-chalk px-12 py-6 font-label-caps text-2xl hover:scale-105 transition-transform active:scale-95 group uppercase tracking-widest" onclick="toggleEnquiryForm()">
+                START THE NEXT PROJECT <span class="inline-block transition-transform group-hover:translate-x-2">→</span>
+</button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-obsidian border-t border-border-dark px-margin-safe py-section-gap flex flex-col gap-gutter">
+<div class="grid grid-cols-12 gap-gutter">
+<div class="col-span-12 md:col-span-6">
+<h2 class="font-display-hero text-display-hero-mobile md:text-display-hero text-warm-chalk opacity-10">ARIENO</h2>
+</div>
+<div class="col-span-12 md:col-span-3">
+<p class="font-metadata-mono text-timeline-red mb-6 uppercase tracking-widest">CONNECT</p>
+<div class="flex flex-col gap-4">
+<a class="font-label-caps text-muted-stone hover:text-timeline-red transition-colors uppercase tracking-widest" href="#">Instagram</a>
+<a class="font-label-caps text-muted-stone hover:text-timeline-red transition-colors uppercase tracking-widest" href="#">YouTube</a>
+<a class="font-label-caps text-muted-stone hover:text-timeline-red transition-colors uppercase tracking-widest" href="#">LinkedIn</a>
+</div>
+</div>
+<div class="col-span-12 md:col-span-3">
+<p class="font-metadata-mono text-timeline-red mb-6 uppercase tracking-widest">LOCATION</p>
+<div class="flex flex-col gap-4">
+<p class="font-label-caps text-warm-chalk tracking-widest">Working Worldwide</p>
+<p class="font-label-caps text-muted-stone tracking-widest">Accepting Selected Projects</p>
+</div>
+</div>
+</div>
+<div class="pt-section-gap border-t border-border-dark flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="font-label-caps text-muted-stone uppercase tracking-[0.15em]">ARIENO © 2026. All rights reserved. EVERY SECOND HAS A JOB.</p>
+<div class="flex gap-12">
+<span class="font-metadata-mono text-muted-stone">LAT: 28.6139° N</span>
+<span class="font-metadata-mono text-muted-stone">LNG: 77.2090° E</span>
+</div>
+</div>
+</footer>
+<!-- Full-screen Enquiry Form -->
+<div class="fixed inset-0 z-[101] bg-obsidian translate-y-full transition-transform duration-700 p-margin-safe overflow-y-auto" id="enquiry-form">
+<button class="absolute top-gutter right-margin-safe text-warm-chalk flex items-center gap-2 font-label-caps uppercase tracking-widest" onclick="toggleEnquiryForm()">
+            CLOSE <span class="material-symbols-outlined">close</span>
+</button>
+<div class="max-w-4xl mx-auto mt-24">
+<span class="font-metadata-mono text-timeline-red mb-4 block uppercase tracking-widest">INGESTION FORM</span>
+<h3 class="font-display-hero text-6xl text-warm-chalk mb-12 uppercase">TELL US ABOUT <br> YOUR VISION.</h3>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="flex flex-col border-b border-border-dark py-4 focus-within:border-timeline-red transition-colors">
+<label class="font-metadata-mono text-muted-stone mb-2 uppercase tracking-widest">YOUR NAME</label>
+<input class="bg-transparent border-none p-0 text-warm-chalk font-body-lg focus:ring-0 placeholder:opacity-30" placeholder="John Doe" type="text">
+</div>
+<div class="flex flex-col border-b border-border-dark py-4 focus-within:border-timeline-red transition-colors">
+<label class="font-metadata-mono text-muted-stone mb-2 uppercase tracking-widest">EMAIL ADDRESS</label>
+<input class="bg-transparent border-none p-0 text-warm-chalk font-body-lg focus:ring-0 placeholder:opacity-30" placeholder="hello@example.com" type="email">
+</div>
+<div class="flex flex-col border-b border-border-dark py-4 focus-within:border-timeline-red transition-colors md:col-span-2">
+<label class="font-metadata-mono text-muted-stone mb-2 uppercase tracking-widest">PROJECT TYPE</label>
+<select class="bg-transparent border-none p-0 text-warm-chalk font-body-lg focus:ring-0 cursor-pointer">
+<option class="bg-obsidian">Long-form Narrative</option>
+<option class="bg-obsidian">Short-form Retention (Reels/TikTok)</option>
+<option class="bg-obsidian">Commercial / Brand</option>
+<option class="bg-obsidian">Other</option>
+</select>
+</div>
+<div class="flex flex-col border-b border-border-dark py-4 focus-within:border-timeline-red transition-colors md:col-span-2">
+<label class="font-metadata-mono text-muted-stone mb-2 uppercase tracking-widest">PROJECT BRIEF</label>
+<textarea class="bg-transparent border-none p-0 text-warm-chalk font-body-lg focus:ring-0 placeholder:opacity-30 resize-none" placeholder="Tell us about the project goal..." rows="4"></textarea>
+</div>
+<div class="md:col-span-2">
+<button class="w-full bg-warm-chalk text-obsidian py-6 font-label-caps text-xl hover:bg-timeline-red hover:text-warm-chalk transition-all uppercase tracking-[0.2em]" type="button">SEND INGESTION REQUEST</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    // Custom Cursor Logic
+    const cursor = document.getElementById('cursor');
+    const cursorLabel = document.getElementById('cursor-label');
+    
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        cursorLabel.style.left = e.clientX + 'px';
+        cursorLabel.style.top = e.clientY + 'px';
+    });
+
+    document.querySelectorAll('.explore-cursor-trigger').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            cursor.style.transform = 'scale(4)';
+            cursor.style.opacity = '0';
+            cursorLabel.style.display = 'block';
+        });
+        el.addEventListener('mouseleave', () => {
+            cursor.style.transform = 'scale(1)';
+            cursor.style.opacity = '1';
+            cursorLabel.style.display = 'none';
+        });
+    });
+
+    // Loading Screen Logic
+    window.addEventListener('load', () => {
+        const progress = document.getElementById('loader-progress');
+        const counter = document.getElementById('frame-counter');
+        const loader = document.getElementById('loader');
+        let count = 1;
+        
+        const interval = setInterval(() => {
+            if (count >= 100) {
+                clearInterval(interval);
+                setTimeout(() => {
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.style.display = 'none', 700);
+                }, 300);
+            } else {
+                count++;
+                progress.style.width = count + '%';
+                counter.innerText = count.toString().padStart(3, '0');
+            }
+        }, 10);
+    });
+
+    // Sticky Statement Scroll Reveal
+    window.addEventListener('scroll', () => {
+        const trigger = document.getElementById('sticky-trigger');
+        if (!trigger) return;
+        const rect = trigger.getBoundingClientRect();
+        const viewHeight = window.innerHeight;
+        
+        if (rect.top < viewHeight * 0.8) {
+            trigger.classList.add('sticky-statement-visible');
+        }
+    });
+
+    // Enquiry Form Toggle
+    function toggleEnquiryForm() {
+        const form = document.getElementById('enquiry-form');
+        if (form.style.transform === 'translateY(0%)') {
+            form.style.transform = 'translateY(100%)';
+            document.body.style.overflow = 'auto';
+        } else {
+            form.style.transform = 'translateY(0%)';
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    // Project Hover Interactivity
+    document.querySelectorAll('.group').forEach(group => {
+        group.addEventListener('mouseenter', () => {
+            cursor.style.backgroundColor = '#E8E8E3';
+        });
+        group.addEventListener('mouseleave', () => {
+            cursor.style.backgroundColor = '#FF4938';
+        });
+    });
+</script>
+
+
+
+
+
+
+</body></html>
